@@ -34,10 +34,6 @@ export default function Hero() {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
   }, []);
 
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-  };
-
   useEffect(() => {
     setIsVisible(true);
     const interval = setInterval(nextSlide, 5000);
@@ -75,7 +71,7 @@ export default function Hero() {
             }`}
           >
             {/* Heading */}
-            <h1 className="font-[var(--font-playfair)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 leading-[1.1] whitespace-pre-line">
+            <h1 className="font-[var(--font-playfair)] text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-3 sm:mb-4 leading-[1.1] whitespace-pre-line">
               {slides[currentSlide].heading.split("\n").map((line, i) => (
                 <span key={i}>
                   {i === 1 ? (
@@ -89,29 +85,29 @@ export default function Hero() {
             </h1>
 
             {/* Subtitle */}
-            <p className="text-peach-200 text-sm sm:text-base font-medium tracking-wide mb-6">
+            <p className="text-peach-200 text-xs sm:text-sm md:text-base font-medium tracking-wide mb-4 sm:mb-6">
               {slides[currentSlide].subtitle}
             </p>
 
             {/* Description */}
-            <p className="text-white/70 text-base sm:text-lg mb-10 max-w-xl leading-relaxed">
+            <p className="text-white/70 text-sm sm:text-base md:text-lg mb-6 sm:mb-10 max-w-xl leading-relaxed">
               {slides[currentSlide].description}
             </p>
 
             {/* Buttons */}
-            <div className="flex items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
               <a
                 href="https://wa.me/923204800368"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gradient-to-r from-peach-400 to-pink-400 hover:from-peach-500 hover:to-pink-500 text-white px-8 py-3.5 rounded-full font-medium transition-all duration-300 hover:scale-105 shadow-xl shadow-peach-500/30 flex items-center gap-2"
+                className="bg-gradient-to-r from-peach-400 to-pink-400 hover:from-peach-500 hover:to-pink-500 text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-full font-medium text-sm sm:text-base transition-all duration-300 hover:scale-105 shadow-xl shadow-peach-500/30 flex items-center justify-center gap-2"
               >
                 <i className="fab fa-whatsapp text-lg"></i>
                 Book Now
               </a>
               <a
                 href="#contact"
-                className="border border-white/40 text-white hover:bg-white/10 px-8 py-3.5 rounded-full font-medium transition-all duration-300"
+                className="border border-white/40 text-white hover:bg-white/10 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full font-medium text-sm sm:text-base transition-all duration-300 text-center"
               >
                 Contact Us
               </a>
@@ -119,22 +115,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      {/* Slider Navigation Arrows */}
-      <button
-        onClick={prevSlide}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center text-white/70 hover:text-white transition-colors"
-        aria-label="Previous slide"
-      >
-        <i className="fas fa-chevron-left text-2xl"></i>
-      </button>
-      <button
-        onClick={nextSlide}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center text-white/70 hover:text-white transition-colors"
-        aria-label="Next slide"
-      >
-        <i className="fas fa-chevron-right text-2xl"></i>
-      </button>
 
       {/* Dots */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
