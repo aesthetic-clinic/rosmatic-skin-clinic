@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     "One-Stop-Solution for Skin, Hair, Nails, Body Contouring, Weight Management & Dental Aesthetics. Visit Rosmatic Skin Clinic in DHA Phase 3, Lahore.",
   keywords:
     "skin clinic lahore, hydrafacial, microneedling, laser hair removal, PRP, body contouring, aesthetic clinic DHA",
+  icons: {
+    icon: "/assets/favIconn.png",
+  },
 };
 
 export default function RootLayout({
